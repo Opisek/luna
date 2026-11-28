@@ -164,28 +164,66 @@ recurrence:
       .input {$interval :integer}
       .input {$date :integer}
       .input {$nth :integer select=ordinal}
+      .input {$monthnum :integer}
       .local $weekday = {$date :date weekday=long}
       .local $month = {$date :date month=long}
-      .match $interval $nth
-        1 one {{Tous les ans le premier {$weekday} en {$month}}}
-        1 *   {{Tous les ans le {$nth}e {$weekday} en {$month}}}
-        2 one {{Tous les deux ans le premier {$weekday} en {$month}}}
-        2 *   {{Tous les deux ans le {$nth}e {$weekday} en {$month}}}
-        * one {{Tous les {$interval} ans le premier {$weekday} en {$month}}}
-        * *   {{Tous les {$interval} ans le {$nth}e {$weekday} en {$month}}}
+      .match $interval $monthnum $nth
+        1 3 one {{Tous les ans le premier {$weekday} d'avril}}
+        1 3 *   {{Tous les ans le {$nth}e {$weekday} d'avril}}
+        1 7 one {{Tous les ans le premier {$weekday} d'août}}
+        1 7 *   {{Tous les ans le {$nth}e {$weekday} d'août}}
+        1 9 one {{Tous les ans le premier {$weekday} d'octobre}}
+        1 9 *   {{Tous les ans le {$nth}e {$weekday} d'octobre}}
+        1 * one {{Tous les ans le premier {$weekday} de {$month}}}
+        1 * *   {{Tous les ans le {$nth}e {$weekday} de {$month}}}
+        2 3 one {{Tous les deux ans le premier {$weekday} d'avril}}
+        2 3 *   {{Tous les deux ans le {$nth}e {$weekday} d'avril}}
+        2 7 one {{Tous les deux ans le premier {$weekday} d'août}}
+        2 7 *   {{Tous les deux ans le {$nth}e {$weekday} d'août}}
+        2 9 one {{Tous les deux ans le premier {$weekday} d'octobre}}
+        2 9 *   {{Tous les deux ans le {$nth}e {$weekday} d'octobre}}
+        2 * one {{Tous les deux ans le premier {$weekday} de {$month}}}
+        2 * *   {{Tous les deux ans le {$nth}e {$weekday} de {$month}}}
+        * 3 one {{Tous les {$interval} ans le premier {$weekday} d'avril}}
+        * 3 *   {{Tous les {$interval} ans le {$nth}e {$weekday} d'avril}}
+        * 7 one {{Tous les {$interval} ans le premier {$weekday} d'août}}
+        * 7 *   {{Tous les {$interval} ans le {$nth}e {$weekday} d'août}}
+        * 9 one {{Tous les {$interval} ans le premier {$weekday} d'octobre}}
+        * 9 *   {{Tous les {$interval} ans le {$nth}e {$weekday} d'octobre}}
+        * * one {{Tous les {$interval} ans le premier {$weekday} de {$month}}}
+        * * *   {{Tous les {$interval} ans le {$nth}e {$weekday} de {$month}}}
     yearlymonthdayreverse: |
       .input {$interval :integer}
       .input {$date :integer}
       .input {$nthrev :integer select=ordinal}
+      .input {$monthnum :integer}
       .local $weekday = {$date :date weekday=long}
       .local $month = {$date :date month=long}
-      .match $interval $nthrev
-        1 one {{Tous les ans le dernier {$weekday} en {$month}}}
-        1 *   {{Tous les ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
-        2 one {{Tous les deux ans le dernier {$weekday} en {$month}}}
-        2 *   {{Tous les deux ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
-        * one {{Tous les {$interval} ans le dernier {$weekday} en {$month}}}
-        * *   {{Tous les {$interval} ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
+      .match $interval $monthnum $nthrev
+        1 3 one {{Tous les ans le dernier {$weekday} d'avril}}
+        1 3 *   {{Tous les ans le {$nthrev}e {$weekday} avant la fin d'avril}}
+        1 7 one {{Tous les ans le dernier {$weekday} d'août}}
+        1 7 *   {{Tous les ans le {$nthrev}e {$weekday} avant la fin d'août}}
+        1 9 one {{Tous les ans le dernier {$weekday} d'octobre}}
+        1 9 *   {{Tous les ans le {$nthrev}e {$weekday} avant la fin d'octobre}}
+        1 * one {{Tous les ans le dernier {$weekday} de {$month}}}
+        1 * *   {{Tous les ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
+        2 3 one {{Tous les deux ans le dernier {$weekday} d'avril}}
+        2 3 *   {{Tous les deux ans le {$nthrev}e {$weekday} avant la fin d'avril}}
+        2 7 one {{Tous les deux ans le dernier {$weekday} d'août}}
+        2 7 *   {{Tous les deux ans le {$nthrev}e {$weekday} avant la fin d'août}}
+        2 9 one {{Tous les deux ans le dernier {$weekday} d'octobre}}
+        2 9 *   {{Tous les deux ans le {$nthrev}e {$weekday} avant la fin d'octobre}}
+        2 * one {{Tous les deux ans le dernier {$weekday} de {$month}}}
+        2 * *   {{Tous les deux ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
+        * 3 one {{Tous les {$interval} ans le dernier {$weekday} d'avril}}
+        * 3 *   {{Tous les {$interval} ans le {$nthrev}e {$weekday} avant la fin d'avril}}
+        * 7 one {{Tous les {$interval} ans le dernier {$weekday} d'août}}
+        * 7 *   {{Tous les {$interval} ans le {$nthrev}e {$weekday} avant la fin d'août}}
+        * 9 one {{Tous les {$interval} ans le dernier {$weekday} d'octobre}}
+        * 9 *   {{Tous les {$interval} ans le {$nthrev}e {$weekday} avant la fin d'octobre}}
+        * * one {{Tous les {$interval} ans le dernier {$weekday} de {$month}}}
+        * * *   {{Tous les {$interval} ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
     weekly: |
       .input {$interval :integer}
       .match $interval
