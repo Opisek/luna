@@ -9,6 +9,8 @@ button:
     event: "Créer un événement"
     calendar: "Créer un calendrier"
     source: "Ajouter une source"
+  edit: "Modifier"
+  delete: "Supprimer"
   theme:
     dark: "Thème sombre"
     light: "Thème clair"
@@ -26,15 +28,19 @@ button:
     next: "Mois suivant"
   hide: "Cacher"
   show: "Afficher"
+  collapse: "Réduire"
+  expand: "Développer"
   confirm: "Confirmer"
   cancel: "Annuler"
   reset: "Réinitialiser"
   details: "Détails"
   increment: "Incrémenter"
   decrement: "Decrémenter"
+  tooltip: "Info-bulle"
 
 credits:
   title: "Crédits"
+  sidebar: "Catégories"
   repository: "Dépôt Luna"
   stack:
     display: "Stack technique"
@@ -69,7 +75,7 @@ confirmation:
   password:
     title: "Authentification"
     prompt: "Pour effectuer cette action, vous devez vous authentifier avec votre mot de passe."
-  
+
 login:
   title:
     login: "Connexion"
@@ -93,6 +99,7 @@ form:
 
 recurrence:
   repeats: "Répétition"
+  advanced: "Modification avancée de la récurrence"
   presets:
     custom: "Personnalisé"
     daily: |
@@ -101,66 +108,84 @@ recurrence:
         1 {{Tous les jours}}
         2 {{Tous les deux jours}}
         * {{Tous les {$interval} jours}}
-    dailyweekdays: |
+    dailyworkdays: |
       .input {$interval :integer}
       .match $interval
-        1 {{Tous les jours en semaine}}
-        2 {{Tous les deux jours en semaine}}
-        * {{Tous les {$interval} jours en semaine}}
+        1 {{Tous les jours ouvrables}}
+        2 {{Tous les deux jours ouvrables}}
+        * {{Tous les {$interval} jours ouvrables}}
     monthlydate: |
       .input {$interval :integer}
-      .input {$day :ordinal}
-      .match $interval
-        1 {{Tous les mois le {$day}}}
-        2 {{Tous les deux mois le {$day}}}
-        * {{Tous les {$interval} mois le {$day}}}
+      .input {$day :integer select=ordinal}
+      .match $interval $day
+        1 one {{Tous les mois le {$day}er}}
+        1 *   {{Tous les mois le {$day}e}}
+        2 one {{Tous les deux mois le {$day}er}}
+        2 *   {{Tous les deux mois le {$day}e}}
+        * one {{Tous les {$interval} mois le {$day}er}}
+        * *   {{Tous les {$interval} mois le {$day}e}}
     monthlyday: |
       .input {$interval :integer}
       .input {$date :integer}
-      .input {$nth :ordinal}
-      .local $weekday = {$date :weekday weekday=long}
-      .match $interval
-        1 {{Tous les mois le {$nth} {$weekday}}}
-        2 {{Tous les deux mois le {$nth} {$weekday}}}
-        * {{Tous les {$interval} mois le {$nth} {$weekday}}}
+      .input {$nth :integer}
+      .local $weekday = {$date :date weekday=long}
+      .match $interval $nth
+        1 one {{Tous les mois le premier {$weekday}}}
+        1 *   {{Tous les mois le {$nth}e {$weekday}}}
+        2 one {{Tous les deux mois le premier {$weekday}}}
+        2 *   {{Tous les deux mois le {$nth}e {$weekday}}}
+        * one {{Tous les {$interval} mois le premier {$weekday}}}
+        * *   {{Tous les {$interval} mois le {$nth}e {$weekday}}}
     monthlydayreverse: |
       .input {$interval :integer}
       .input {$date :integer}
-      .input {$nthrev :ordinal order=reverse}
-      .local $weekday = {$date :weekday weekday=long}
-      .match $interval
-        1 {{Tous les mois le {$nthrev} {$weekday}}}
-        2 {{Tous les deux mois le {$nthrev} {$weekday}}}
-        * {{Tous les {$interval} mois le {$nthrev} {$weekday}}}
+      .input {$nthrev :integer select=ordinal}
+      .local $weekday = {$date :date weekday=long}
+      .match $interval $nthrev
+        1 one {{Tous les mois le dernier {$weekday}}}
+        1 *   {{Tous les mois le {$nthrev}e {$weekday} avant la fin}}
+        2 one {{Tous les deux mois le dernier {$weekday}}}
+        2 *   {{Tous les deux mois le {$nthrev}e {$weekday} avant la fin}}
+        * one {{Tous les {$interval} mois le dernier {$weekday}}}
+        * *   {{Tous les {$interval} mois le {$nthrev}e {$weekday} avant la fin}}
     yearlydate: |
       .input {$interval :integer}
       .input {$date :integer}
-      .input {$day :ordinal}
-      .local $month = {$date :month month=long}
-      .match $interval
-        1 {{Tous les ans le {$day} {$month}}}
-        2 {{Tous les deux ans le {$day} {$month}}}
-        * {{Tous les {$interval} ans le {$day} {$month}}}
+      .input {$day :integer select=ordinal}
+      .local $month = {$date :date month=long}
+      .match $interval $day
+        1 one {{Tous les ans le {$day}er {$month}}}
+        1 *   {{Tous les ans le {$day} {$month}}}
+        2 one {{Tous les deux ans le {$day}er {$month}}}
+        2 *   {{Tous les deux ans le {$day} {$month}}}
+        * one {{Tous les {$interval} ans le {$day}er {$month}}}
+        * *   {{Tous les {$interval} ans le {$day} {$month}}}
     yearlymonthday: |
       .input {$interval :integer}
       .input {$date :integer}
-      .input {$nth :ordinal}
-      .local $weekday = {$date :weekday weekday=long}
-      .local $month = {$date :month month=long}
-      .match $interval
-        1 {{Tous les ans le {$nth} {$weekday} de {$month}}}
-        2 {{Tous les deux ans le {$nth} {$weekday} de {$month}}}
-        * {{Tous les {$interval} ans le {$nth} {$weekday} de {$month}}}
+      .input {$nth :integer select=ordinal}
+      .local $weekday = {$date :date weekday=long}
+      .local $month = {$date :date month=long}
+      .match $interval $nth
+        1 one {{Tous les ans le premier {$weekday} en {$month}}}
+        1 *   {{Tous les ans le {$nth}e {$weekday} en {$month}}}
+        2 one {{Tous les deux ans le premier {$weekday} en {$month}}}
+        2 *   {{Tous les deux ans le {$nth}e {$weekday} en {$month}}}
+        * one {{Tous les {$interval} ans le premier {$weekday} en {$month}}}
+        * *   {{Tous les {$interval} ans le {$nth}e {$weekday} en {$month}}}
     yearlymonthdayreverse: |
       .input {$interval :integer}
       .input {$date :integer}
-      .input {$nthrev :ordinal order=reverse}
-      .local $weekday = {$date :weekday weekday=long}
-      .local $month = {$date :month month=long}
-      .match $interval
-        1 {{Tous les ans le {$nthrev} {$weekday} de {$month}}}
-        2 {{Tous les deux ans le {$nthrev} {$weekday} de {$month}}}
-        * {{Tous les {$interval} ans le {$nthrev} {$weekday} de {$month}}}
+      .input {$nthrev :integer select=ordinal}
+      .local $weekday = {$date :date weekday=long}
+      .local $month = {$date :date month=long}
+      .match $interval $nthrev
+        1 one {{Tous les ans le dernier {$weekday} en {$month}}}
+        1 *   {{Tous les ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
+        2 one {{Tous les deux ans le dernier {$weekday} en {$month}}}
+        2 *   {{Tous les deux ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
+        * one {{Tous les {$interval} ans le dernier {$weekday} en {$month}}}
+        * *   {{Tous les {$interval} ans le {$nthrev}e {$weekday} avant la fin de {$month}}}
     weekly: |
       .input {$interval :integer}
       .match $interval
@@ -262,6 +287,11 @@ date:
   start: "Début"
   end: "Fin"
   date: "Date"
+  formatted:
+    date: |
+      {{{$date :date dateStyle=short format=custom}}}
+    time: |
+      {{{$date :date timeStyle=short format=custom}}}
 
 time:
   title: "Choisir une heure"
@@ -303,7 +333,7 @@ user:
   id:
     display: "ID utilisateur"
     inline: "ID : {$id}"
-  creation: "Inscription le {$date :date length=short} à {$date :time precision=minute}"
+  creation: "Inscription le {$date :date dateStyle=short format=custom} à {$date :date timeStyle=short format=custom}"
   action:
     enable: "Activer le compte"
     disable: "Désactiver le compte"
@@ -332,7 +362,7 @@ invite:
   date:
     creation:
       display: "Date de création"
-      inline: "Créée le {$date :date length=short} à {$date :time precision=minute} par {$name}"
+      inline: "Créée le {$date :date dateStyle=short format=custom} à {$date :date timeStyle=short format=custom} par {$name}"
     expiry:
       display: "Date d'expiration"
       today: |
@@ -341,11 +371,11 @@ invite:
         .input {$minutes :integer}
 
         .match $hours $minutes
-          0 1 {{Expire à {$date :time precision=minute} (il reste {$minutes} minute)}}
-          0 * {{Expire à {$date :time precision=minute} (il reste {$minutes} minutes)}}
-          1 * {{Expire à {$date :time precision=minute} (il reste {$hours} heure)}}
-          * * {{Expire à {$date :time precision=minute} (il reste {$hours} heures)}}
-      elsewhen: "Expire le {$date :date length=short} à {$date :time precision=minute}"
+          0 1 {{Expire à {$date :date timeStyle=short format=custom} (il reste {$minutes} minute)}}
+          0 * {{Expire à {$date :date timeStyle=short format=custom} (il reste {$minutes} minutes)}}
+          1 * {{Expire à {$date :date timeStyle=short format=custom} (il reste {$hours} heure)}}
+          * * {{Expire à {$date :date timeStyle=short format=custom} (il reste {$hours} heures)}}
+      elsewhen: "Expire le {$date :date dateStyle=short format=custom} à {$date :date timeStyle=short format=custom}"
   expiry:
     display: "Expiration de l'invitation"
     preset:
@@ -379,7 +409,7 @@ session:
     latest: "Dernière adresse IP"
   id:
     display: "ID de session"
-    inline: "ID : {:id}"
+    inline: "ID : {$id}"
   permissions:
     subtitle: "Permissions"
   error:
@@ -396,14 +426,18 @@ session:
     lan: "Réseau local"
     unknown: "Emplacement inconnu"
   active:
-    today: "Dernière activité à {$date :time precision=second}"
-    elsewhen: "Dernière activité le {$date :date length=short} à {$date :time precision=second}"
+    today: "Dernière activité à {$date :date timeStyle=short format=custom}"
+    elsewhen: "Dernière activité le {$date :date dateStyle=short format=custom} à {$date :date timeStyle=short format=custom}"
 
 file:
   display: "Fichier"
   id: "ID du fichier"
   error:
     fetch: "Impossible de récupérer le fichier : {$msg}"
+
+font:
+  error:
+    fetch: "Impossible de récupérer la police : {$msg}"
 
 caldav:
   display: "CalDav"
@@ -469,6 +503,7 @@ auth:
 
 source:
   display: "Source"
+  aria: "Source « {$name} »"
   id: "ID de la source"
   title:
     view: "Source"
@@ -494,6 +529,7 @@ source:
 
 calendar:
   display: "Calendrier"
+  aria: "Calendrier « {$name} »"
   id: "ID du calendrier"
   title:
     view: "Calendrier"
@@ -524,14 +560,29 @@ calendar:
 
 event:
   display: "Événement"
+  aria: "Événement « {$name} »"
   id: "ID de l'événement"
+  parent:
+    id: "ID de l'événement parent"
   title:
     view: "Événement"
     create: "Créer un événement"
     edit: "Modifier l'événement"
     copy: "Copier l'événement"
   copy:
-    instruction: "Sélectionnez les jours où l'événement doit avoir lieu."
+    instruction: |
+      .input {$count :integer}
+      .match $count
+        0 {{Sélectionnez les jours auxquels copier l'événement.}}
+        * {{Sélectionnez les jours auxquels copier l'événement. ({$count} sélectionné(s))}}
+    rdate:
+      toggle: "Copier en tant que récurrence"
+      details: |
+        .input {$count :integer}
+        .match $count
+          0 {{Si désactivée, un événement séparé sera créé pour chaque date sélectionnée. Si activée, l'événement original aura également lieu aux dates sélectionnées.}}
+          1 {{Si désactivée, un nouvel événement sera créé pour la date sélectionnée. Si activée, l'événement original aura également lieu à la date sélectionnée.}}
+          * {{Si désactivée, {$count} nouveaux événements seront créés pour les dates sélectionnées. Si activée, l'événement original aura également lieu aux {$count} dates sélectionnées.}}
   confirm:
     delete: "Voulez-vous vraiment supprimer l'événement {$name} ?"
   error:
@@ -557,6 +608,12 @@ reachability:
   frontend: "Le serveur backend est injoignable."
   compatibility: "Le serveur frontend et le serveur backend ne sont pas compatibles."
   unknown: "Erreur réseau inconnue"
+
+days:
+  full: |
+    {{{$day :number}}}
+  short: |
+    {{{$day :number}}}
 
 weekdays:
   full:
@@ -604,14 +661,28 @@ months:
     november: "nov"
     december: "déc"
 
+years:
+  full: |
+    {{{$year :number}}}
+  short: |
+    {{{$year :number}}}
+  range: |
+    {{{$start :number}–{$end :number}}}
+
 scope:
   today: "Aujourd'hui"
   day: "Jour"
   week: "Semaine"
   month: "Mois"
+  selected:
+    day: |
+      {{{$date :date dataStyle=long}}}
+    month: |
+      {{{$date :date month=long year=numeric}}}
 
 settings:
   title: "Paramètres"
+  sidebar: "Catégories"
   account:
     title: "Compte"
     pfp:
@@ -670,10 +741,23 @@ settings:
         main: "Animer le calendrier"
         small: "Animer le petit calendrier"
       month: "Animer la sélection du mois"
+      reduced: "Les animations sont désactivées par une préférence du navigateur."
   language:
     title: "Langue"
-    display: "Langue d'affichage"
-    default: "Par défaut ({$default})"
+    display:
+      label: "Langue d'affichage"
+      default: "Par défaut ({$default})"
+    date:
+      label: "Format de date"
+      default: "Par défaut ({$default})"
+    time:
+      label: "Format de l'heure"
+      default: "Par défaut ({$default})"
+      options:
+        h11: "12 heures, minuit à {$midnight}"
+        h12: "12 heures, minuit à {$midnight}"
+        h23: "24 heures, minuit à {$midnight}"
+        h24: "24 heures, minuit à {$midnight}"
   dev:
     title: "Développeur"
     deauthorize: "Révoquer"
@@ -881,16 +965,3 @@ perms:
   create_backups: "Créer des sauvegardes"
   restore_backups: "Restaurer des sauvegardes"
   administrative: "Administration"
-
-numbers:
-  ordinal:
-    normal: |
-      .input {$num :integer select=ordinal}
-      .match $num
-        one {{{$num}er}}
-        * {{{$num}e}}
-    reverse: |
-      .input {$num :integer select=ordinal}
-      .match $num
-        1 {{dernier}}
-        * {{{$num}e en partant de la fin}}
