@@ -37,7 +37,6 @@ registerMessageFunction('date', (ctx, options, operand) => {
   };
 });
 
-<<<<<<< HEAD
 registerMessageFunction('number', (ctx, options, operand) => {
     // @ts-ignore
   const dtf = new Intl.NumberFormat(ctx.locales, {
@@ -45,11 +44,6 @@ registerMessageFunction('number', (ctx, options, operand) => {
     style: options.style ?? "decimal",
     useGrouping: options.useGrouping ?? false,
   });
-=======
-registerMessageFunction('month', (ctx, options, operand) => {
-    // @ts-ignore
-  const dtf = new Intl.DateTimeFormat(ctx.locales, { month: options.month ?? 'short' });
->>>>>>> 790ff4f6ffa154201c4912ed5cd0bbba7c92e68e
 
   return {
     type: 'string',
@@ -59,27 +53,8 @@ registerMessageFunction('month', (ctx, options, operand) => {
   };
 });
 
-<<<<<<< HEAD
 export async function loadLanguage(userChoice: string | null | undefined) {
   await locale.set(await getCurrentLanguage(userChoice));
-=======
-registerMessageFunction('ordinal', (ctx, options, operand) => {
-    // @ts-ignore
-  const dtf = new Intl.DateTimeFormat(ctx.locales);
-  const locale = getLocaleDir(dtf.resolvedOptions().locale)
-
-  return {
-    type: 'string',
-    dir: getLocaleDir(dtf.resolvedOptions().locale),
-    // @ts-ignore
-    toString: () => t(`numbers.ordinal.${options.order ?? "normal"}`, { values: { num: operand }, locale: locale }),
-  };
-});
-
-export async function loadLanguage(userChoice: string | null | undefined) {
-  await locale.set(await getCurrentLanguage(userChoice));
-  await waitLocale("en-DE");
->>>>>>> 790ff4f6ffa154201c4912ed5cd0bbba7c92e68e
   await waitLocale();
 }
 
@@ -89,7 +64,6 @@ export async function getCurrentLanguage(userChoice: string | null | undefined) 
 }
 
 export async function getDefaultLanguage() {
-<<<<<<< HEAD
   return (browser ? getLocaleFromNavigator() : null) ?? "en-US";
 }
 
@@ -121,7 +95,4 @@ export async function getUniqueDateLocaleOptions(): Promise<Option<string>[]> {
 
   // Sort and return
   return uniqueOptions.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-=======
-  return (browser ? getLocaleFromNavigator() : null) ?? "en-DE";
->>>>>>> 790ff4f6ffa154201c4912ed5cd0bbba7c92e68e
 }
