@@ -275,7 +275,7 @@ func (source *CaldavSource) EditCalendar(calendar types.Calendar, name string, d
 func (source *CaldavSource) DeleteCalendar(calendar types.Calendar, q types.DatabaseQueries) *errors.ErrorTrace {
 	settings := calendar.GetSettings().(*CaldavCalendarSettings)
 
-	err := source.client.RemoveAll(q.GetContext(), settings.Url.Path)
+	err := source.client.RemoveAll(q.GetContext(), settings.Url.Path, nil)
 	if err != nil {
 		return errors.InterpretRemoteError(errors.New().AddErr(errors.LvlDebug, err), "calendar", "CalDAV calendar").
 			Append(errors.LvlBroad, "Could not delete event")

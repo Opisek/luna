@@ -349,7 +349,7 @@ func (calendar *CaldavCalendar) AddEvent(name string, desc string, color *types.
 
 	path := fmt.Sprintf("%v%v.ics", calendar.settings.Url.Path, id.String())
 
-	_, err := calendar.client.PutCalendarObject(q.GetContext(), path, cal)
+	_, err := calendar.client.PutCalendarObject(q.GetContext(), path, cal, nil)
 	if err != nil {
 		return nil, errors.InterpretRemoteError(errors.New().AddErr(errors.LvlDebug, err), "calendar", "CalDAV calendar").
 			Append(errors.LvlBroad, "Could not add event")
@@ -386,7 +386,7 @@ func (calendar *CaldavCalendar) EditEvent(originalEvent types.Event, name string
 			Append(errors.LvlBroad, "Could not add event")
 	}
 
-	_, err := calendar.client.PutCalendarObject(q.GetContext(), originalRawEvent.Path, cal)
+	_, err := calendar.client.PutCalendarObject(q.GetContext(), originalRawEvent.Path, cal, nil)
 	if err != nil {
 		return nil, errors.InterpretRemoteError(errors.New().AddErr(errors.LvlDebug, err), "calendar", "CalDAV calendar").
 			Append(errors.LvlWordy, "Could not edit event").
@@ -413,7 +413,7 @@ func (calendar *CaldavCalendar) EditEvent(originalEvent types.Event, name string
 func (calendar *CaldavCalendar) DeleteEvent(event types.Event, q types.DatabaseQueries) *errors.ErrorTrace {
 	settings := event.GetSettings().(*CaldavEventSettings)
 
-	err := calendar.client.RemoveAll(q.GetContext(), settings.Url.Path)
+	err := calendar.client.RemoveAll(q.GetContext(), settings.Url.Path, nil)
 	if err != nil {
 		return errors.InterpretRemoteError(errors.New().AddErr(errors.LvlDebug, err), "event", "CalDAV event").
 			Append(errors.LvlBroad, "Could not delete event")
